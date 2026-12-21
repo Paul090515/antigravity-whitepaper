@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Antigravity使用白皮书</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#162e2a;font:16px/1.8 system-ui,"PingFang SC",sans-serif}main{max-width:940px;padding:42px 24px;margin:auto}
+header{border-top:4px solid #126752;padding:19px 0 22px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,39px);line-height:1.35;letter-spacing:-.04em}h2{font-size:24px;line-height:1.45}header p,footer,.sub{color:#52665e;font-size:14px}small{display:block;color:#13614e;font-weight:700;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:198px 1fr;gap:22px}nav{display:flex;flex-direction:column;gap:3px}a{color:#0d6451;text-underline-offset:3px}nav a{color:#39534b;text-decoration:none;border-radius:8px;display:flex;gap:12px;align-items:center;font-size:15px;padding:9px 13px}nav span{font:13px ui-monospace,monospace}nav a.on{background:#124a3e;color:white;font-weight:650}nav a:not(.on):hover{background:#e6ece5}article{min-width:0;background:white;border:1px solid #dce4db;border-radius:15px;padding:clamp(18px,3.4vw,34px);box-shadow:0 6px 25px #234f4107}section{scroll-margin-top:12px}section+section{border-top:1px solid #dde5dc;margin-top:22px;padding-top:24px}
+.js section+section{border:0;padding:0;margin:0}.js section[hidden]{display:none}ol{padding-left:1.5em}li{margin:.45em 0}li::marker{font-weight:bold;color:#126752}b,strong{font-weight:650}code{font: .92em ui-monospace,monospace;background:#edf2ee;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}aside{font-size:15px;padding:13px 16px;background:#edf6ef;border-left:3px solid #22775d;margin:19px 0 3px}
+pre{white-space:pre-wrap;word-break:break-word;background:#eff2f8;color:#1e3356;border-radius:10px;padding:15px;font:15px/1.8 system-ui,"PingFang SC",sans-serif;user-select:all;margin:13px 0 8px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid #cedbd3;border-radius:8px;padding:8px 14px;color:#164637;background:white;cursor:pointer}button:disabled{color:#7a8984;cursor:default}button.primary{color:#fff;background:#126752;border-color:#126752}button:hover:not(:disabled){box-shadow:0 2px 10px #12493821}.pager{display:none}.js .pager{margin-top:23px;display:flex;align-items:center;justify-content:space-between;gap:8px}.copy{margin-bottom:6px}.tip{color:#536a5c;font-size:14px}footer{margin-top:22px;padding:13px 0 0;border-top:1px solid #d7e1d9}footer a{margin:0 9px 4px 0;display:inline-block}summary{cursor:pointer;color:#0b644f;font-weight:600}details{margin:16px 0}details p{margin-top:8px;font-size:15px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #287aa0;outline-offset:3px}
+@media(max-width:690px){main{padding:24px 15px}.grid{display:block}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:15px}nav a{font-size:14px;padding:7px 9px;gap:8px}header{padding-bottom:6px}.pager button{padding:8px 10px}}
+@media print{body{background:white;color:#111}main{padding:0}nav,.js .pager,.copy{display:none}.grid{display:block}article{padding:0;border:0;box-shadow:none}.js section[hidden]{display:block}section{break-inside:avoid;padding-bottom:16px!important}footer a{display:block}footer a:after{content:" (" attr(href) ")"}}
+.try-hook{margin:14px 0;padding:14px 16px;border:1px solid #d2e2da;border-radius:10px;background:#f5f9f6}.try-hook label{font-weight:600;display:block}.try-hook textarea{display:block;box-sizing:border-box;resize:vertical;overflow-wrap:anywhere;font:inherit;width:100%;min-width:0;background:#fff;color:#162e2a;padding:8px 10px;border:1px solid #9fb9ae;border-radius:7px}.try-hook textarea:focus-visible{outline:3px solid #287aa0;outline-offset:2px}.try-hook output{display:block;color:#075447;font-weight:600;margin:6px 0}.try-hook output[data-ok="no"]{color:#9e4017}.try-hook button{margin:4px 6px 0 0}.try-hook .sub{margin-bottom:6px}@media print{.try-hook{display:none}}
+</style>
+<main>
+<header><small>MAC · ANTIGRAVITY APP · 中文跟练</small>
+<h1>Antigravity使用白皮书</h1>
+<p>从一张短视频选题卡开始，跟着 10 个步骤学习建项目、测试网页和核对工作流。手册支持离线阅读，不会自动操作电脑或发送提示词。</p></header>
+<div class="grid"><nav aria-label="练习进度"></nav><article>
+<section id="start" data-label="进入主页"><h2>认识主页的三个位置</h2>
+<p>首次进入时，若希望少分享数据、少收邮件，可取消 <b>Help us improve Antigravity</b>，让 <b>Stay up to date</b> 保持空白，点 <b>Continue</b>。已进主页就跳过这一步。</p>
+<ol><li>中间输入框用来交代任务和继续修改。</li><li>左侧边栏能找回项目和对话。<b>Plugins</b> 是插件，<b>Automations</b> 是自动化任务。第一轮都用不上。</li><li>左下角的 <b>Settings</b> 打开设置。</li></ol>
+<aside>检查一下　能找到输入框和设置按钮，就可以继续。</aside></section>
+<section id="layout" data-label="调整界面"><h2>让界面和教程一致</h2>
+<ol><li>打开 <b>Settings → General → Interface Layout</b>，选 <b>Software Engineering</b>。这项只决定界面布局，不要求你懂编程。</li><li>在 <b>Appearance</b> 中，把 <b>Conversation Steps</b> 设为 <b>Verbose</b>，方便查看工具调用和执行进度。</li><li>在同一页展开 <b>Advanced Settings → Chat Layout</b>，打开 <b>Context and Quota Indicator</b>。回到输入框，点发送按钮附近的用量圆环查看额度。</li></ol>
+<p class="sub">做短练习可以保留防休眠和远程控制的原设置。没有额度圆环时，去 Settings → Models 查看。</p>
+<aside>检查一下　软件工程布局已选好，详细步骤和额度指示器已开启。</aside></section>
+<section id="project" data-label="建空项目"><h2>单独建一个练习文件夹</h2>
+<p>本例将项目命名为 <b>antigravity one</b>。如果用了别的名称，后面请选你自己创建的项目。已建好项目时，可在左侧栏找到原对话继续。</p>
+<ol><li>回到主页，点 <b>New Project</b> 或左边带加号的文件夹。若有本地与远程选项，选 <b>Local</b>。</li><li>点 <b>Add Folder</b>，在 Mac 文件选择窗口进入准备存放练习的地方。按 <b>⇧ Shift + ⌘ Command + N</b>，给新文件夹起一个容易记住的名字。</li><li>选中这个空文件夹，点 <b>打开 / Open</b>，确认项目里的目录正确，再点 <b>Create</b>。</li></ol>
+<details><summary>看到信任、文件访问或 Git 提示怎么办？</summary><p>核对路径，只选择刚建的练习文件夹。若要求全盘访问或指向整个桌面、个人主目录，先取消，重新选择练习文件夹。这个练习不需要 Git 仓库。</p></details>
+<aside>检查一下　新项目名称与刚建的文件夹一致，目录里没有你的旧文件。</aside></section>
+<section id="review" data-label="选模型和权限"><h2>先看清 AI 可以做什么</h2>
+<ol><li>确认输入框附近显示刚才的项目。如果显示 <b>No Project</b>，先点它选回练习项目。</li><li>用账号当前可用的默认模型即可。第一轮不需要编排多个模型、填写 API 密钥或启用额外付费额度。</li><li>在权限菜单中优先选 <b>Request Review</b>。这个设置仍可自动执行部分操作，遇到审批先核对文件范围和用途。初学练习先不选 <b>Turbo</b>。</li></ol>
+<aside>检查一下　已选练习目录、可用模型和明确的权限模式。看到付费或大范围授权弹窗先停下。</aside></section>
+<section id="ask" data-label="让 AI 先问你"><h2>让它先把需求问清楚</h2>
+<p>在消息框输入 <b>/</b>，选 <b>/grill-me</b>，再粘贴下面这段中文。如果没有该命令，直接发送中文也可以。</p>
+<pre>我想做一张能在浏览器里打开的中文短视频选题卡，点“换一个”就能看到新的选题。请先用中文一次问我一个问题，每次给一个推荐答案，最多问三个。问完先总结需求，等我确认后再创建文件。请勿联网、安装软件或读取项目外的文件。</pre>
+<p>如果出现工作目录选择，选 <b>Local</b> 或 <b>Local Checkout</b>。初次练习可以选「AI 工具入门」「新手创作者」「简洁明亮」作为回答，按它实际问的问题作答。</p>
+<aside>检查一下　AI 已开始用中文提问。能得到第一条回应，说明你已跑通基本对话。</aside></section>
+<section id="make" data-label="生成网页"><h2>把需求变成一个可打开的文件</h2>
+<p>核对它的总结。在同一个对话里发送下面这条指令。</p>
+<pre>按刚才确认的需求开始。只在当前练习文件夹中新建 index.html，把样式和交互都写进这一个文件。内置 10 个中文短视频选题，每个包含标题、开场白和 3 个要点。点“换一个”时切换到下一条，10 条后循环。用手机宽度也能看清。不要联网、安装依赖、覆盖已有文件或修改其他目录。完成后告诉我如何查看，并说明你实际测试了什么。</pre>
+<p>若出现文件操作请求，核对目标是练习目录下的 <code>index.html</code>。在任务完成后，<b>Review</b> 可以查看改动。已经做完这次练习就直接看第 7 步，不必再次新建文件。</p>
+<aside>检查一下　文件夹里真的出现了 index.html。若只有一段代码，请让它把代码保存到约定位置。</aside></section>
+<section id="test" data-label="验收与修改"><h2>亲手点一遍，确认结果可用</h2>
+<ol><li>打开访达，进入你在第 3 步为练习新建的文件夹。双击 <b>index.html</b>。若默认打开编辑器，右键点「打开方式」，选 Safari 或 Chrome。</li><li>选「AI效率」，连续点两次「换一个」，观察标题和正文。选「全部」可以看到 10 条选题。缩窄窗口，检查按钮和文字。</li><li>快速切换两个分类，核对选中按钮、卡片和序号。如果和第一次一样有错位，在 <b>原对话</b> 里发送下面的修改要求。</li></ol>
+<pre>请只修复当前 index.html 的一个问题。快速连续点“职场”和“AI效率”时，选中的分类和卡片内容有时不一致。请确保最后一次点击决定显示的分类，卡片、选中按钮和进度保持一致。保留 10 条选题、现有样式、换一个和复制功能。不要联网或安装软件。完成后说明改了什么、怎样验证。</pre>
+<p>回浏览器按 <b>⌘ + R</b> 刷新，再快速切换。最后选「AI效率」时，应看到同名标签，进度总数是 2。最后选「职场」时，总数是 3。</p>
+<details><summary>这次修改后的验收记录</summary><p>5 组快速切换均通过。10 条选题在一轮内没有重复，职场和生活技巧各 3 条，认知成长和 AI 效率各 2 条。空格、右方向键可用。375 像素宽的模拟手机页面中两个按钮都放得下。复制内容和成功提示用模拟剪贴板核对过。如要验证实际粘贴，点「复制脚本」，在自己的空白备忘录中按 ⌘V。</p></details>
+<aside>以后提修改需求　说清在哪里、做了什么、实际发生了什么、你希望怎样、哪些地方要保留。修改后再做一遍原操作。</aside></section>
+<section id="next" data-label="查进阶命令"><h2>遇到具体任务，再挑一个命令</h2>
+<p>在输入框键入 <b>/</b> 浏览当前账号可用的命令。实际可用范围和额度以你的界面为准。</p>
+<p><code>/grill-me</code>　需求还模糊时，先让 AI 访谈你。<br>
+<code>/plan</code>　先看方案，再决定是否执行。<br>
+<code>/browser</code>　让它操作浏览器做页面检查，留意访问范围。<br>
+<code>/swarm</code>　让多个智能体分工完成独立子任务。<br>
+<code>/run-workflow</code>　把重复流程整理成可运行的脚本。<br>
+<code>/boost</code>　针对疑难问题集中排查。<br>
+<code>/teamwork</code>　处理跨天的大项目。<br>
+<code>/automation</code>　用于周期任务，先想好频率和授权范围。</p>
+<details><summary>练习一　让浏览器验证刚修好的问题</summary>
+<p>在原对话输入 <b>/browser</b>，选中命令后补上下面这段话。如果无法直接打开本地文件，先让它说明原因。</p>
+<pre>只测试本项目的 index.html。请实际用浏览器快速连续点击“职场”和“AI效率”，核对最后选中的分类、卡片标签和进度总数能否对应。再用 375 像素宽度检查按钮有没有超出屏幕。每一项写清实际结果和通过与否，附一张截图。不要改文件、安装软件、访问外部网站或登录账号。无法执行的项目明确标为未测试。</pre></details>
+<details><summary>看见 127.0.0.1 和授权选项怎么办？</summary><p>这次内置浏览器无法直接打开本地文件，Antigravity 为选题卡启动了临时本机预览。确认它说明的是本项目的 <code>index.html</code>，并核对预览地址与弹窗一致，再选 <b>1 Yes, allow this time</b> 并点 <b>Submit</b>。不用永久放行。测试结束后让它停止本次预览服务。以后仍可用访达里的文件打开网页。</p></details>
+<details><summary>对照本次 /browser 实测报告和手机截图</summary>
+<p>打开练习页后，选「职场」再选「AI效率」，卡片和选中标签一致，进度是 1 / 2。点一次「换一个」后，标题改变，分类仍是「AI效率」，进度变成 2 / 2。</p>
+<p>内置浏览器两次操作共约 500 毫秒。为核对比过渡动画更快的操作，另在独立浏览器里测试了间隔约 40 毫秒和连续触发的情况，都通过了。</p>
+<p>在 375 × 812 的模拟手机视口中，两个按钮横向放得下，首屏需要向下滑动才能看见。<a href="./Antigravity-选题卡-手机实测.png" target="_blank" rel="noopener">查看这次的实测截图</a>。临时预览已停止，下次用访达打开原文件。</p></details>
+<details><summary>练习二　让多个助手分工写选题</summary>
+<p>在同一个项目里新开对话，让策划和审核分工，最后得到一条可以拍的 30 秒脚本。<a href="#swarm">去第 9 步看操作和提示词</a>。</p></details>
+<details><summary>练习三　将重复的工作变成流程</summary>
+<p>让两位助手分别写初稿，再用统一规则检查字数和画面数量。<a href="#workflow">去第 10 步看审批方法和完整提示词</a>。</p></details>
+<aside>练习建议　回到原项目，试着自己写一句新需求，再按上一页的方法验证它。多个智能体可能消耗更多额度。</aside></section>
+<section id="swarm" data-label="蜂群选题会"><h2>用 /swarm 开一次小型选题会</h2>
+<p>这次练习把两件事分开做。策划提出选题，审核独立定标准、找问题。最后由协调者选出一条，写成 30 秒分镜。</p>
+<ol><li>在上次的对话里点发送按钮旁的小圆环，查看 <b>Usage</b> 中的剩余额度。圆环本身表示当前对话用掉了多少上下文。没有小圆环也可以从 <b>Settings → Models</b> 查看额度。多个助手会消耗更多额度，遇到需要额外付费的提示可以先停下。</li>
+<li>点 <b>New Conversation</b>，选回 <b>antigravity one</b>。保留 <b>Request Review</b>。输入 <b>/swarm</b>，用 <b>Tab</b> 选中命令，再粘贴下面这段，按回车。</li></ol>
+<pre>请用中文，分两路完成一次小型短视频选题会。目标观众是刚开始用 AI 的上班族。
+第一位助手想 3 个能在 30 秒内用手机拍出来的选题，每个给标题、开场第一句话和一个具体演示。
+第二位助手先独立定出 3 条评审标准，再用这些标准审核选题，指出哪里太空泛或容易夸大效果。
+最后由协调者推荐最值得拍的 1 条，写出 30 秒分镜脚本。只在对话里输出，不读写文件、不联网、不发布内容。</pre>
+<h3>看懂右侧面板</h3>
+<p>点协调者回复中的 <b>Open the Swarm UI</b>。如果面板关了，可以从当前对话的 <b>Overview → Plugins → Swarm</b> 找回。</p>
+<ol><li><b>Board（看板）</b>　找到协调者给出的两条分工，再找审核助手指出的一个具体问题。</li>
+<li><b>Members（成员）</b>　查看每位助手的任务和状态。<b>Waiting</b> 表示正在等待新消息。若多出 <b>Verifier</b> 或 <b>Monitor</b>，它们分别负责核查和留意进度。</li>
+<li><b>Graph（关系图）</b>　箭头显示成员之间的提及关系。用回放看任务怎么分出去，结果如何汇总。最后回主对话看完整答复。</li></ol>
+<aside>验收时找三样东西　3 个不同的选题，一条具体的审核意见，以及一份加起来约 30 秒的分镜。最好能在最终稿中看出审核意见带来的修改。</aside>
+<details><summary>回看刚才的实战　为什么选了「催同事交表」？</summary>
+<p><b>找分工。</b> 在 Board 找到 <code>ideator</code> 的三个场景，分别是拆长消息、催同事交表、整理手写笔记。再找 <code>reviewer</code> 的三条标准，看新手是否用得上、手机能否在 30 秒内演示清楚、有没有夸大效果。</p>
+<p><b>找改动。</b> 第一条的「3 秒拆完」没有实测依据。第三条要核对手写识别。第二条只要手机录屏就能展示原句、AI 备选和人工修改。最后的脚本特意保留了自己改时间、检查语气的动作。</p>
+<p><b>再亲自把关。</b> 原稿的最后 3 秒有 24 个汉字，平均每秒 8 个字，口播容易赶。先试着念一遍，再请协调者把最后一句缩成一个短问题。</p>
+<p>想继续练习，可以回主对话发下面这段。只需聚焦两处具体问题。</p>
+<pre>请只调整最后 8 秒，不增加助手，前 22 秒不变。22–27 秒用一句不超过 18 个汉字的口语，说明删掉波浪号、写清截止时间。27–30 秒只留一个不超过 10 个汉字的问题。只返回这两段的时间、画面、口播和屏幕文字，不修改文件。</pre></details>
+<details><summary>对照实测　最后 8 秒修改前后</summary>
+<p><b>22–27 秒</b>　原口播有 30 个汉字。新版保留了两处动作，删掉句末的波浪号，把模糊的「下午」改成「下午 4 点」。</p>
+<p>「删掉波浪号，把截止时间写清楚再发。」</p>
+<p class="sub">15 个汉字，符合不超过 18 字的要求。画面停在模拟聊天草稿，不用真的发送。</p>
+<p><b>27–30 秒</b>　原结尾安排了提问、邀请评论和下期预告。新版只留一个问题。</p>
+<p>「你最怕发哪类消息？」</p>
+<p class="sub">8 个汉字，符合不超过 10 字的要求。屏幕和口播使用相同的句子。以上统计不含标点。</p>
+<aside>复用方法　先按分工检查结果，再用时间和字数检查可行性。小改动直接告诉原对话中的协调者，写明只改哪里、保留哪里和通过标准。最终时长请用自己的语速试读。</aside></details>
+<details><summary>只给了选题，还缺能直接拍的画面怎么办？</summary>
+<p>回到原来的协调者对话继续说，不用再输入 /swarm。</p>
+<pre>请直接用刚才的结论，不增加助手。把第一名改成 0–3 秒、3–10 秒、10–24 秒、24–30 秒四段。每一段写出手机镜头拍什么、我具体说什么、屏幕上显示什么。演示用虚构资料，删掉没有实际验证的效果承诺。</pre></details>
+<p class="sub">如果练习只需要改一句标题或一段话，普通对话就够用。参见 <a href="https://antigravity.google/docs/swarm/" target="_blank" rel="noopener noreferrer">Google 蜂群指南</a>。</p></section>
+<section id="workflow" data-label="两条选题工作流"><h2>用 /run-workflow 同时写两条选题</h2>
+<p>这次给每位助手一条虚构选题，等两份初稿都交齐，再让脚本统一检查。你来判断开头是否吸引人，画面能不能拍出来。</p>
+<h3>先发任务</h3>
+<ol><li>点 <b>New Conversation</b>，项目选 <b>antigravity one</b>，保留 <b>Request Review</b>。工作流会使用模型额度。</li>
+<li>输入 <code>/run-workflow</code>，按 <b>Tab</b> 选中命令。看到命令标签后，粘贴下面这段话，按回车。已发过就直接看下一步。</li></ol>
+<pre>请用动态工作流处理两个虚构的短视频选题。A 是「用 AI 把会议记录变成行动清单」，B 是「用 AI 把长文改成 30 秒口播稿」。
+第一阶段叫“写初稿”。并行安排两位助手，每位只处理一个选题，分别给出一个标题、一句不超过 15 个汉字的开场白和 3 个可拍的画面。只用虚构例子。
+第二阶段叫“检查和汇总”。用脚本检查开场白字数和画面数量，不合格就标出来，不要自动重试。按 A、B 的顺序输出中文表格，包含标题、开场白、字数、3 个画面和检查结果。
+只用内置工作流功能和 Python 基础操作，不读取或修改项目文件，不访问外部网站，不安装软件，不执行终端命令，不发布内容。请先展示脚本让我审核。</pre>
+<details open><summary>本次界面先显示「设计说明」，没有审批按钮</summary>
+<p>示例中的对话名为 <b>AI Short Video Workflow</b>，你的对话标题可能不同。结尾如果写着「确认后我就直接运行」，说明现在展示的是脚本预览。先按下面三项核对，确认符合要求再在原对话发这句话。已经在运行或已经有结果时不用重复发送。</p>
+<pre>确认按刚才展示的脚本运行一次。只处理 A、B 两个虚构选题，保持原有权限限制，不自动重试。完成后给我看检查结果表。</pre>
+<p>若随后出现正式审批框，再检查里面即将执行的脚本。<b>Notification Preferences</b> 只是在问你是否要接收通知，可以点 <b>Dismiss</b> 关闭。</p></details>
+<h3>审批时看三处</h3>
+<p>看到 <b>Allow running this workflow script?</b> 时，先看脚本和发给两位助手的任务。即使不写代码，也可以从这三处读起。</p>
+<ol><li><b>谁做什么</b>　确认只有 A、B 两个写作任务，输入只有这两个虚构选题。常见的 <code>parallel</code> 表示并行。</li>
+<li><b>怎样判断合格</b>　检查每条开场白不超过 15 个汉字，画面恰好 3 个。标点、数字和英文字母不算汉字。超限只标记，避免反复生成。</li>
+<li><b>结果去哪儿</b>　只在对话里显示表格。检查有没有额外读写文件、执行终端命令、访问外部网站、安装或发布的操作。</li></ol>
+<details><summary>对照这次的代码读一遍</summary>
+<p><code>topics</code> 列出 A 的会议记录和 B 的口播稿。<code>await parallel</code> 让两位助手并行写作，等它们都返回后再检查。<code>count_hanzi</code> 只数常用汉字。<code>shots_count != 3</code> 表示画面数量只要不等于 3 就得标出来。<code>print(table)</code> 在对话中给出检查表。</p>
+<p>这段脚本还会标记没有汉字的开场白和空白画面，但它无法判断标题好不好、三个画面是否重复、或一段口播能否在 30 秒内讲完。这些需要你自己检查。</p></details>
+<aside>确认范围符合预期再选 <b>1 Yes, allow this time</b>，点 <b>Submit ↵</b>，只允许这一次。第 2、3 项会影响以后的审批。若发现超出范围的步骤，选 <b>4 No</b> 并告诉它要删掉哪些操作。看不懂的地方可以先让它解释。后续若有新请求，再单独核对。</aside>
+<h3>看它怎么跑，再看结果</h3>
+<p>看到「动态工作流已启动」时，后台还在继续。展开对话里的 <b>Worked for …</b>（本次显示 <b>Worked for 29s</b>），再找「并行撰写 A、B 短视频初稿并检查汇总表格」。找「写初稿」里的两张助手卡片，再看「检查和汇总」及 <b>Output</b>。最后对照主对话的表格，确认 A、B 顺序正确，每条各有一个标题、一句开场白和 3 个不同画面。</p>
+<h3>从表格回到交稿记录</h3>
+<p>在表格下方点击「短视频初稿助手（选题 A）」和「短视频初稿助手（选题 B）」，可以查看各自收到的任务。也可以在右侧 <b>Completed</b> 下切换。若面板只显示任务说明和 <b>Thought for …</b>，直接点主对话下方的日志链接。本次叫 <b>task-8.log</b>，下次编号可能不同。</p>
+<p>找 <b>done</b> 后面的交稿摘要，再看 <b>Output</b> 下面的两行完整表格。最后与主对话比较。下方例子取自这次运行，标黄的词方便你来回核对。</p>
+<details><summary>A　会议记录转清单 · 展开对照第 3 行和第 12 行</summary>
+<p><b>第 3 行 · 助手交稿摘要</b><br>开场白「开完会总漏待办？一招整理好」<br>首个画面摘录「桌面俯拍：笔记本屏幕上打开一份名为《“秋季礼盒”周会记录》的虚构草稿，文字杂乱堆叠，手指用<mark>红笔</mark>圈出混在讨论里的“确认打样”“补交预算”“约物流”等零散信息，镜头…」</p>
+<p><b>第 12 行 · 工作流输出</b><br>用AI把杂乱会议记录一键变成行动清单，3步告别会后漏待办<br>开场白「开完会总漏待办？一招整理好」 · 12 个汉字 · 合格</p>
+<ol><li>桌面俯拍：笔记本屏幕上打开一份名为《“秋季礼盒”周会记录》的虚构草稿，文字杂乱堆叠，手指用<mark>红笔</mark>圈出混在讨论里的“确认打样”“补交预算”“约物流”等零散信息，镜头缓缓推近。</li><li>屏幕特写与手部入镜：将上述虚构会议记录复制粘贴进AI对话框，输入指令“请提取行动清单，包含负责人、具体任务、截止时间”，画面加速展示AI生成一张条理清晰的三列待办表格（虚构负责人：林澈、周宁、陈默）。</li><li>中景切近景：虚构项目成员林澈在清单上勾选第一项“周三17点前确认礼盒打样”，随后将表格截图发入虚构工作群“秋季礼盒推进组”，屏幕上方弹出群成员回复“收到，按表推进”，林澈合上笔记本轻松微笑。</li></ol>
+<p class="sub">两处都能找到「<mark>红笔</mark>」。汇总后的备注指出了问题，表格本身仍保留原文。</p></details>
+<details><summary>B　长文改口播 · 展开对照第 4 行和第 13 行</summary>
+<p><b>第 4 行 · 助手交稿摘要</b><br>开场白「两千字长文，<mark>十秒</mark>改成口播稿！」<br>首个画面摘录「俯拍电脑屏幕特写：页面显示虚构的2000字长文《云朵面包店开业复盘》，手指连续滑动鼠标滚轮翻到底，画外手势轻扶额头，直观展现长文啰嗦、难直接口播。」</p>
+<p><b>第 13 行 · 工作流输出</b><br>别硬念长文了！用AI把2000字改成30秒口播稿<br>开场白「两千字长文，<mark>十秒</mark>改成口播稿！」 · 12 个汉字 · 合格</p>
+<ol><li>俯拍电脑屏幕特写：页面显示虚构的2000字长文《云朵面包店开业复盘》，手指连续滑动鼠标滚轮翻到底，画外手势轻扶额头，直观展现长文啰嗦、难直接口播。</li><li>近景侧拍操作画面：出镜人选中虚构长文并粘贴进空白对话窗口，输入简短指令“压缩成30秒口播稿，保留3个亮点，语气口语化”，敲下回车，屏幕逐字跳出精简稿件。</li><li>正拍半身口播画面：画面右侧叠放虚构的3句口播提词（约110字），右上角带00:00至00:30进度条，出镜人对着桌面手机支架自然念完，最后轻松微笑比出完成手势。</li></ol>
+<p class="sub">两处都能找到「<mark>十秒</mark>」。这个说法在助手交稿时就存在。</p></details>
+<p class="sub">本次第 3、4 行带有省略号，能直接比对两句开场白和首个画面的可见部分。第 7、8 行是格式检查结论。第 12、13 行与主对话的 12 个单元格逐格一致。摘要省略的内容无法单凭这两条摘要逐字确认。</p>
+<details open><summary>对照本次的两份作业</summary>
+<p><b>A　会议记录转行动清单</b><br>「开完会总漏待办？一招整理好」有 12 个汉字。三个画面依次展示礼盒周会记录、AI 整理的表格、成员核对待办。拍摄前要改一个细节，电脑屏幕上的字可以用批注工具圈出。若想用红笔，就用纸质稿。标题的「一键」和后面的多步操作也不一致。</p>
+<p><b>B　长文转 30 秒口播</b><br>「两千字长文，十秒改成口播稿！」也有 12 个汉字。三个画面依次展示面包店复盘长文、改写指令、面对手机试读。生成用了多久，需要另测。成稿能说多久，要用自己的语速试读。</p>
+<p>两条都满足字数和画面数量要求。脚本能检查格式，拍摄是否自然、时间承诺是否有依据，仍要由你判断。</p>
+<div class="try-hook" hidden><label for="opening-demo">离线试一试　改写 B 的开场白</label>
+<p class="sub">沿用本次脚本的常用汉字计数规则。可在原句后加 4 个汉字，观察结果。输入只在当前页面计算，不发送给 AI。</p>
+<textarea id="opening-demo" rows="2" autocomplete="off" spellcheck="false">两千字长文，十秒改成口播稿！</textarea>
+<output id="opening-result" for="opening-demo" aria-live="polite"></output>
+<button type="button" id="opening-rewrite">试试去掉速度承诺</button><button type="button" id="opening-restore">恢复原句</button></div>
+</details>
+<details><summary>出现 Model unavailable, retrying 怎么办？</summary>
+<p>模型暂时不可用，应用正在倒计时重试。此时先等，不重复发送。若最后明确报错并停止，再检查原任务是否还在运行，查看可用模型和剩余额度。只有确定原任务已经停止，才决定是否再试一次。</p></details>
+<details><summary>只看到表格，怎么知道工作流真的跑了？</summary>
+<p>找出能够展开的工作流步骤，核对阶段、助手状态和输出。如果对话只展示 Python 代码，且还在等你回复，就先检查代码，别把代码复制到终端。表格本身不能证明两位助手确实并行执行了。</p></details>
+<details><summary>下次如何换成自己的选题？</summary>
+<p>复制上面的提示词，替换第一行的 A、B，保留字数、画面数量、输出格式和权限限制。每次生成的脚本都可能不同，运行前重新看一遍。只改一句开场白时，在原对话直接要求修改这一句就够了。</p></details>
+<p class="sub">参见 <a href="https://antigravity.google/docs/dynamic-workflows/" target="_blank" rel="noopener noreferrer">Google 动态工作流指南</a>。</p></section>
+<div class="pager"><button id="back" type="button">上一步</button><span id="count" aria-live="polite"></span><button id="nextBtn" class="primary" type="button">下一步</button></div>
+</article></div>
+<footer>依据卡兹克公开教程和 Google 官方文档整理。示例为独立练习，采用便于初学者核对的权限设置。<br>
+<a href="https://www.woshipm.com/ai/6508720.html" target="_blank" rel="noopener noreferrer">图文教程转载</a>
+<a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener noreferrer">Google 入门指南</a>
+<a href="https://antigravity.google/docs/settings/" target="_blank" rel="noopener noreferrer">设置</a>
+<a href="https://antigravity.google/docs/learn/permissions-and-unattended-runs/" target="_blank" rel="noopener noreferrer">权限</a>
+<a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer">命令表</a>
+<a href="https://antigravity.google/docs/commands/browser/" target="_blank" rel="noopener noreferrer">浏览器验收</a>
+<a href="https://antigravity.google/docs/swarm/" target="_blank" rel="noopener noreferrer">多助手分工</a>
+<a href="https://antigravity.google/docs/dynamic-workflows/" target="_blank" rel="noopener noreferrer">动态工作流</a></footer>
+</main>
+<script>
+const sections=[...document.querySelectorAll('section')],nav=document.querySelector('nav'),back=document.getElementById('back'),next=document.getElementById('nextBtn'),count=document.getElementById('count');
+let current=0;
+const anchors=sections.map((s,i)=>{
+ const a=document.createElement('a'),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');a.href='#'+s.id;a.append(n,s.dataset.label);nav.append(a);return a;
+});
+for(const pre of document.querySelectorAll('pre')){
+ const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='复制这段提示词';pre.after(b);
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent='已复制，回应用按 ⌘ + V'}catch{const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='文字已选中，按 ⌘ + C 复制'}};
+}
+function show(){
+ current=Math.max(0,sections.findIndex(s=>s.id===location.hash.slice(1)));
+ sections.forEach((s,i)=>{s.hidden=i!==current;anchors[i].classList.toggle('on',i===current);if(i===current)anchors[i].setAttribute('aria-current','step');else anchors[i].removeAttribute('aria-current')});
+ count.textContent=(current+1)+' / '+sections.length;back.disabled=current===0;next.textContent=current===sections.length-1?'回第一步':'下一步';window.scrollTo(0,0)
+}
+back.onclick=()=>{if(current>0)location.hash=sections[current-1].id};next.onclick=()=>{location.hash=sections[(current+1)%sections.length].id};
+const hook=document.getElementById('opening-demo'),result=document.getElementById('opening-result');
+function checkOpening(){
+ const n=(hook.value.match(/[\u4e00-\u9fff]/g)||[]).length;
+ result.dataset.ok=n>0&&n<=15?'yes':'no';
+ result.textContent=n+' 个汉字 · '+(n===0?'请写入至少 1 个汉字':n>15?'超过上限 '+(n-15)+' 个字':'符合 1–15 字的要求');
+}
+hook.addEventListener('input',checkOpening);
+document.getElementById('opening-rewrite').onclick=()=>{hook.value='两千字的文章，半分钟讲得清吗？';checkOpening()};
+document.getElementById('opening-restore').onclick=()=>{hook.value=hook.defaultValue;checkOpening()};
+hook.closest('.try-hook').hidden=false;checkOpening();
+window.addEventListener('hashchange',show);document.documentElement.classList.add('js');show();
+</script></html>
