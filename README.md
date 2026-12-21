@@ -2,9 +2,11 @@
 
 从一句中文需求开始，在 Mac 上做一张能点击、能换题的短视频选题卡。完成后，试着让 Antigravity 自己测试网页，再让两位助手分别写稿并检查结果。
 
-**[下载完整白皮书和配图（ZIP）](https://github.com/Paul090515/antigravity-whitepaper/archive/refs/heads/main.zip)**
+**[在线阅读《Antigravity使用白皮书》](https://paul090515.github.io/antigravity-whitepaper/)**　·　[下载离线版（ZIP）](https://github.com/Paul090515/antigravity-whitepaper/archive/refs/heads/main.zip)
 
-下载后解压，双击 [Antigravity使用白皮书.html](./Antigravity使用白皮书.html)，用 Safari 或 Chrome 打开。请将配图留在同一文件夹。HTML 版含分步导航、提示词复制按钮和离线字数练习。直接在 GitHub 点开 HTML 文件时会看到源代码。
+点「在线阅读」即可翻阅全部 10 步、复制提示词和练习汉字计数。也可直接进入[浏览器测试](https://paul090515.github.io/antigravity-whitepaper/#next)、[蜂群选题会](https://paul090515.github.io/antigravity-whitepaper/#swarm)或[两条选题工作流](https://paul090515.github.io/antigravity-whitepaper/#workflow)。
+
+想离线阅读时，下载 ZIP 并解压，用浏览器打开 `Antigravity使用白皮书.html`。请将配图留在同一文件夹。
 
 ## 从哪一步开始
 
